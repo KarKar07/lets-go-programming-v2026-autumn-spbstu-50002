@@ -4,14 +4,30 @@ import (
 	"encoding/xml"
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
 
 	"golang.org/x/net/html/charset"
 )
 
+type Rate float64
+
+func (r *Rate) UnmarshalText(text []byte) error {
+	value := strings.ReplaceAll(string(text), ",", ".")
+
+	parsedValue, err := strconv.ParseFloat(value, 64)
+	if err != nil {
+		return fmt.Errorf("failed to parse value: %w", err)
+	}
+
+	*r = Rate(parsedValue)
+	return nil
+}
+
 type CurrencyXML struct {
 	NumCode  int    `xml:"NumCode"`
 	CharCode string `xml:"CharCode"`
-	Value    string `xml:"Value"`
+	Value    Rate   `xml:"Value"`
 }
 
 type CurrencyRatesXML struct {

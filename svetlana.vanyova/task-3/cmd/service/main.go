@@ -22,10 +22,7 @@ func main() {
 		panic(err)
 	}
 
-	currencies, err := currency.ConvertCurrencies(rates.Currencies)
-	if err != nil {
-		panic(err)
-	}
+	currencies := currency.ConvertCurrencies(rates.Currencies)
 
 	currency.SortByValueDescending(currencies)
 
